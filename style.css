@@ -1,0 +1,107 @@
+/* ===== Layout dasar: Header | Sidebar Kiri | Konten | Sidebar Kanan | Footer ===== */
+
+:root{
+  --gap: 16px;
+  --sidebar-w: 260px;        /* lebar sidebar desktop */
+  --max-content-w: 1100px;   /* batas lebar baris grid */
+  --header-bg: #0f172a;
+  --footer-bg: #0f172a;
+  --sidebar-bg: #f1f5f9;
+  --main-bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+}
+
+/* Reset ringan */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: #f8fafc;
+}
+
+/* ===== Grid Wrapper ===== */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--sidebar-w);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header header"
+    "asideL main asideR"
+    "footer footer footer";
+  min-height: 100svh;              /* full height viewport */
+  gap: var(--gap);
+  padding: var(--gap);
+  max-width: calc(var(--max-content-w) + var(--gap) * 2);
+  margin-inline: auto;              /* center keseluruhan */
+}
+
+/* Area */
+.header   { grid-area: header; }
+.asideL   { grid-area: asideL; }
+.asideR   { grid-area: asideR; }
+.main     { grid-area: main; }
+.footer   { grid-area: footer; }
+
+/* Blok visual */
+.header, .footer, .asideL, .asideR, .main {
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: var(--main-bg);
+}
+
+/* Header & Footer */
+.header {
+  background: var(--header-bg);
+  color: #e2e8f0;
+  padding: 18px 20px;
+}
+.footer {
+  background: var(--footer-bg);
+  color: #cbd5e1;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+}
+
+/* Sidebars */
+.asideL, .asideR {
+  background: var(--sidebar-bg);
+  padding: 16px;
+}
+
+/* Konten utama */
+.main {
+  background: var(--main-bg);
+  padding: 20px;
+  min-height: 360px;
+}
+
+/* Opsional: sidebar sticky saat discroll */
+.sticky {
+  position: sticky;
+  top: 16px; /* jarak dari atas viewport */
+}
+
+/* ===== Responsif ===== */
+
+/* Tablet: perkecil sidebar */
+@media (max-width: 1024px) {
+  :root { --sidebar-w: 220px; }
+}
+
+/* Mobile: susun vertikal (header -> konten -> sidebar kiri -> sidebar kanan -> footer) */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "asideL"
+      "asideR"
+      "footer";
+  }
+  .sticky { position: static; } /* nonaktifkan sticky di mobile agar tidak sempit */
+}
